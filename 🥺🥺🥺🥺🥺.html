@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🥺🥺🥺🥺🥺</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #ffd1dc;
+    font-family: Arial, sans-serif;
+    margin: 0;
+  }
+
+  h1 { margin-bottom: 40px; }
+
+  /* Heart shape */
+  .heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    background: #de5d83;
+    border: none;
+    cursor: pointer;
+    transform: rotate(-45deg);
+    transition: transform 0.3s;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 90px;
+    background: #de5d83;
+    border-radius: 50%;
+  }
+  .heart::before { top: -50px; left: 0; }
+  .heart::after { left: 50px; top: 0; }
+
+  /* Overlay and popup */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .popup {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    width: 350px;
+  }
+
+  .popup h2 {
+    margin: 0;
+  }
+
+  .buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .buttons button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .yes { background: #de5d83; color: white; }
+  .yes:hover { background: #ff85c1; }
+  .no { background: #ccc; }
+  .no:hover { background: #aaa; }
+
+  /* GIF styling */
+  .gif-container img {
+    display: none;
+    width: 100%;
+    height: 200px;
+    margin-top: 10px;
+    border-radius: 10px;
+    animation: fadeIn 0.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #celebrationGif, #valentineGif {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+  }
+
+  #celebrationText {
+    display: none;
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    color: #de5d83;
+  }
+
+  #finalText {
+    display: none;
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+  }
+
+  /* Second heart positioning */
+  #nextHeart {
+    display: none;
+    margin-top: 15px; /* adjust vertical position */
+  }
+</style>
+</head>
+<body>
+
+<h1>Click me (Please be careful of my heart)</h1>
+
+<!-- First heart -->
+<button class="heart" id="firstHeart" onclick="showForgivePopup()"></button>
+
+<!-- Forgiveness popup -->
+<div class="overlay" id="forgivePopup">
+  <div class="popup">
+    <h2 id="forgiveText"> I'm really sorry bae. Wala po talagang reason kung bakit ako hindi namamansin but this one huhuhu. I'm really locked-in and I am eager to do this so that I can surprise you with something unique. I hope you would still forgive me so that we can talk and spend some time together na. Sorry babe. 🙁🙁🙁🙁</h2>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn" onclick="forgive()">Yes I forgive you!😙</button>
+      <button class="no" onclick="notForgive()">nope/psh/bahala ka</button>
+    </div>
+
+    <div class="gif-container">
+      <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXNsaW1rNGIzYnMwbDJvNGpnY2g2aWY0ZW00enowaTRzMTk1YnhjZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jou4Cd2mx1lGU/giphy.gif" id="gif1">
+      <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExODFta2F0MDFzYjFqa3ZwcWR2bzlsenk3bTRjZDRobWt2cTEyZTVwZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OPU6wzx8JrHna/giphy.gif" id="gif2">
+      <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ3E0aTZlOXBoMWRucndsYXp2MHdoczB6NGJnMG5tb214eG9lMHdrdSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7AzEXdIb1wyCTWJntb/giphy.gif" id="gif3">
+    </div>
+
+    <div id="celebrationText">YIIPPIEEE! click the heart hehe</div>
+    <img src="" id="celebrationGif">
+  </div>
+</div>
+
+<!-- Second heart -->
+<button class="heart" id="nextHeart" onclick="showValentinePopup()"></button>
+
+<!-- Valentine popup -->
+<div class="overlay" id="valentinePopup">
+  <div class="popup">
+    <h2>My Honey Bae Pumpkin Plum, Will you be my Valentine?😘💐😍</h2>
+
+    <div class="buttons">
+      <button onclick="showFinalText()">OFCOURRSSEE</button>
+      <button onclick="showFinalText()">HEELLYEEAAHHH</button>
+    </div>
+
+    <img src="" id="valentineGif">
+    <div id="finalText"> LEEETTSSSGOOOOO!!!! Since you said yes, expect for a date matrix hon!🤍😘🥰</div>
+  </div>
+</div>
+
+<script>
+let scale = 1;
+let gifCounter = 0;
+
+// GIFs for "Do not forgive"
+const gifs = [
+  document.getElementById("gif1"),
+  document.getElementById("gif2"),
+  document.getElementById("gif3")
+];
+
+// Show forgive popup
+function showForgivePopup() {
+  document.getElementById("forgivePopup").style.display = "flex";
+}
+
+// Forgive button clicked
+function forgive() {
+  // Hide forgive buttons & previous GIFs
+  document.querySelector("#forgivePopup .buttons").style.display = "none";
+  gifs.forEach(g => g.style.display = "none");
+
+  // Change text to YIIPPIEEE
+  document.getElementById("forgiveText").style.display = "none";
+  const celebrationText = document.getElementById("celebrationText");
+  celebrationText.style.display = "block";
+
+  // Show celebration GIF
+  const celebration = document.getElementById("celebrationGif");
+  celebration.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXY5N3R3aGh0ZjhnY3IwNDZ6aW1nZTYzeWxsZ25lM3gwMHpxZXE4ciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/T70hpBP1L0N7U0jtkq/giphy.gif";
+  celebration.style.display = "block";
+
+  // Show next heart below GIF
+  document.getElementById("nextHeart").style.display = "block";
+}
+
+// Do not forgive button
+function notForgive() {
+  scale += 0.2;
+  document.getElementById("yesBtn").style.transform = `scale(${scale})`;
+
+  gifs.forEach(g => g.style.display = "none");
+  gifs[gifCounter].style.display = "block";
+  gifCounter = (gifCounter + 1) % gifs.length;
+}
+
+// Show Valentine popup
+function showValentinePopup() {
+  // Hide first heart to avoid overlap
+  document.getElementById("firstHeart").style.display = "none";
+
+  const valentinePopup = document.getElementById("valentinePopup");
+  valentinePopup.style.display = "flex";
+
+  const valentineGif = document.getElementById("valentineGif");
+  valentineGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHdwc2M1MzFkYWZvN2Rvbms2Z2lweDZvMDg2OXljOG96czZjY2drMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Zl7u48zLVFgLpRwq6f/giphy.gif://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ2JoeTNwcTRpcm9lZjljdDZ2YXZuYXFjMWFjY2V6a3h6ZDQ3anJyYyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif";
+  valentineGif.style.display = "block";
+}
+
+// Show final text with date
+function showFinalText() {
+  document.getElementById("finalText").style.display = "block";
+}
+</script>
+
+</body>
+</html>
